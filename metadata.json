@@ -1,0 +1,6 @@
+{
+  "name": "LockStudin",
+  "description": "Mobile-first study-focus and distraction-blocking app that locks distracting apps until a study timer finishes or 50% of planned exercises are verified by photo.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

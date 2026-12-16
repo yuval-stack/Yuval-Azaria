@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Rubik', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[lang="ar"] {
+    font-family: 'IBM Plex Sans Arabic', 'Rubik', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle custom scrollbar for duration wheels and drawers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes alarm-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.14);
+    opacity: 0.12;
+  }
+}
+
+.animate-alarm-ring {
+  animation: alarm-pulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes app-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-6px) rotate(-2deg);
+  }
+  36% {
+    transform: translateX(6px) rotate(2deg);
+  }
+  54% {
+    transform: translateX(-5px) rotate(-1.5deg);
+  }
+  72% {
+    transform: translateX(4px) rotate(1deg);
+  }
+  88% {
+    transform: translateX(-2px);
+  }
+}
+
+.animate-app-shake {
+  animation: app-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes distraction-flash {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-distraction-flash {
+  animation: distraction-flash 0.95s ease-out forwards;
+}
+
+@keyframes padlock-shake {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  12% {
+    transform: rotate(-14deg) scale(1.06);
+  }
+  24% {
+    transform: rotate(14deg) scale(1.06);
+  }
+  36% {
+    transform: rotate(-11deg) scale(1.04);
+  }
+  48% {
+    transform: rotate(11deg) scale(1.04);
+  }
+  60% {
+    transform: rotate(-6deg) scale(1.02);
+  }
+  72% {
+    transform: rotate(5deg) scale(1);
+  }
+  84% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.animate-padlock-shake {
+  animation: padlock-shake 1.25s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+@keyframes red-border-pulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 8px rgba(220, 38, 38, 0.92), inset 0 0 42px rgba(220, 38, 38, 0.45);
+  }
+  50% {
+    box-shadow: inset 0 0 0 12px rgba(239, 68, 68, 1), inset 0 0 72px rgba(239, 68, 68, 0.65);
+  }
+}
+
+.animate-red-border-pulse {
+  animation: red-border-pulse 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-alarm-ring,
+  .animate-app-shake,
+  .animate-distraction-flash,
+  .animate-padlock-shake,
+  .animate-red-border-pulse {
+    animation: none;
+  }
+}
